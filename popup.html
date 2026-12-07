@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>ZLS quiz helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>ZLS quiz helper</h1>
+
+  <button id="scan" class="primary">▶ Quét video &amp; giải quiz trong video</button>
+  <button id="page" class="primary alt">✅ Giải câu hỏi trên trang (không video)</button>
+  <button id="auto-all" class="primary auto">🚀 Tự động: video → câu hỏi</button>
+  <button id="stop" class="stop">■ Dừng</button>
+
+  <label class="row">
+    <span>Auto-Solve (quiz trong video)</span>
+    <input type="checkbox" id="auto">
+    <span class="switch"></span>
+  </label>
+
+  <label class="row">
+    <span>Tốc độ phát video</span>
+    <select id="speed">
+      <option value="keep">Giữ nguyên</option>
+      <option value="1">1x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+  </label>
+
+  <div id="status" class="status">Sẵn sàng.</div>
+  <div id="report" class="report" hidden></div>
+  <div id="manual" class="manual" hidden></div>
+
+  <div class="logbar">
+    <span>Nhật ký</span>
+    <button id="clear" class="link">Xóa</button>
+  </div>
+  <div id="logs" class="logs"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

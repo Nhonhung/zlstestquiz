@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "ZLS quiz helper",
+  "version": "1.0.0",
+  "description": "Tự động giải quiz trong video và câu hỏi trắc nghiệm (xem đáp án, chọn đáp án, gửi) trên edX và nền tảng tương tự; có báo cáo khi hoàn tất.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.edx.org/*",
+    "*://*.binhdanhocvuso.gov.vn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ZLS quiz helper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.edx.org/*",
+        "*://*.binhdanhocvuso.gov.vn/*"
+      ],
+      "js": [
+        "injected_script.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.edx.org/*",
+        "*://*.binhdanhocvuso.gov.vn/*"
+      ],
+      "js": [
+        "content_script.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "111"
+}
